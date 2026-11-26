@@ -1,6 +1,3 @@
-/* =========================================
-   DEBUG OR DIE - lógica de partidas e pontuação
-========================================= */
 const SUPABASE_URL = "https://nggaakknmpakjgpdesbj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_6Apvs1hf0fu-hGgKPFgmdw_Zp4QtkvM";
 
@@ -8,7 +5,6 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
-
 
 /*audio*/
 const somTrilha = new Audio("trilha_misterio.mp3");
@@ -66,11 +62,7 @@ const masterCharactersDatabase = [
     }
 ];
 
-
-/* =========================================
-   BANCO DE PALAVRAS
-========================================= */
-
+/* BANCO DE PALAVRAS */
 const listaPalavras = [
     { dev: "REACT", impostor: "VUE" },
     { dev: "PYTHON", impostor: "RUBY" },
@@ -190,11 +182,7 @@ function sortearParPalavrasSemRepeticao() {
     return listaPalavras[indiceSorteado];
 }
 
-
-/* =========================================
-   VARIÁVEIS DO JOGO
-========================================= */
-
+/*VARIÁVEIS DO JOGO*/
 let usuarioLogadoEmail = "";
 
 let charactersDatabase = [];
@@ -221,11 +209,7 @@ let roundResultType = null;
 let guessSubmitted = false;
 let isSaving = false;
 
-
-/* =========================================
-   GERENCIAMENTO DE TELAS E BOTÃO DE CONFIG
-========================================= */
-
+/*GERENCIAMENTO DE TELAS E BOTÃO DE CONFIG */
 function irParaTela(id) {
     const modal = document.getElementById("game-settings-modal");
     if (modal) {
@@ -403,11 +387,7 @@ function retornarAoMenuPrincipal() {
     irParaTela("screen-menu");
 }
 
-
-/* =========================================
-   LOGIN E HISTÓRICO
-========================================= */
-
+/*LOGIN E HISTÓRICO*/
 async function fazerLogin() {
     tocarClique();
     iniciarMusicaFundo();
@@ -433,11 +413,7 @@ function deslogar() {
     irParaTela("screen-login");
 }
 
-
-/* =========================================
-   CONFIGURAÇÃO DOS JOGADORES
-========================================= */
-
+/*CONFIGURAÇÃO DOS JOGADORES*/
 function iniciarConfiguracaoPersonagens() {
     totalPlayersCount = Number(
         document.getElementById("select-qtd-jogadores").value
@@ -577,11 +553,7 @@ function voltarEscolhaPersonagem() {
         ultimoJogador.name.toUpperCase();
 }
 
-
-/* =========================================
-   INÍCIO DE CADA RODADA
-========================================= */
-
+/* INÍCIO DE CADA RODADA */
 function iniciarNovaRodada(primeira = false) {
     if (primeira) {
         currentRound = 1;
@@ -637,11 +609,7 @@ function iniciarNovaRodada(primeira = false) {
     irParaTela("screen-reveal");
 }
 
-
-/* =========================================
-   REVELAÇÃO PRIVADA DAS PALAVRAS
-========================================= */
-
+/* REVELAÇÃO PRIVADA DAS PALAVRAS*/
 function prepararRevelacaoJogador() {
     const player = selectedPlayersList[revealPlayerIndex];
 
@@ -687,11 +655,7 @@ function gerenciarCliqueRevelar() {
     }
 }
 
-
-/* =========================================
-   CONTAGEM REGRESSIVA
-========================================= */
-
+/*CONTAGEM REGRESSIVA*/
 function dispararContagemInicial() {
     document.getElementById("round-indicator").innerText =
         `RODADA ${currentRound} DE ${totalRounds}`;
@@ -724,11 +688,7 @@ function dispararContagemInicial() {
     }, 1000);
 }
 
-
-/* =========================================
-   SISTEMA DE VOTAÇÃO CORRIGIDO
-========================================= */
-
+/* SISTEMA DE VOTAÇÃO CORRIGIDO*/
 function abrirVotacao() {
     votos = [];
     votePlayerIndex = 0;
@@ -854,11 +814,7 @@ function registrarVotoAtual() {
     }
 }
 
-
-/* =========================================
-   LÓGICA DE PONTUAÇÃO (ATUALIZADA)
-========================================= */
-
+/*LÓGICA DE PONTUAÇÃO (ATUALIZADA)*/
 function calcularResultadoVotacao() {
     const totalJogadores = selectedPlayersList.length;
     const votosContagem = {};
@@ -926,11 +882,7 @@ function calcularResultadoVotacao() {
     irParaTela("screen-result");
 }
 
-
-/* =========================================
-   PALPITE DO IMPOSTOR
-========================================= */
-
+/* PALPITE DO IMPOSTOR */
 function enviarPalpiteImpostor() {
     if (guessSubmitted) return;
 
@@ -996,11 +948,7 @@ function enviarPalpiteImpostor() {
     if (btnContinue) btnContinue.disabled = false;
 }
 
-
-/* =========================================
-   PLACAR
-========================================= */
-
+/* PLACAR*/
 function continuarAposRodada() {
     if (!guessSubmitted) return;
 
@@ -1046,11 +994,7 @@ function iniciarProximaRodada() {
     iniciarNovaRodada(false);
 }
 
-
-/* =========================================
-   ENCERRAMENTO DO CAMPEONATO (COM TRAVA)
-========================================= */
-
+/* ENCERRAMENTO DO CAMPEONATO*/
 async function salvarHistorico(winner) {
     if (!usuarioLogadoEmail || !winner) return;
 
@@ -1110,11 +1054,7 @@ window.encerrarCampeonato = async function() {
     }
 };
 
-
-/* =========================================
-   OUTRAS FUNÇÕES E UTILITÁRIOS
-========================================= */
-
+/* OUTRAS FUNÇÕES E UTILITÁRIOS*/
 function confirmarSaidaPartida() {
     if (confirm("Deseja sair? O campeonato atual será perdido.")) {
         irParaTela("screen-menu");
@@ -1131,10 +1071,7 @@ function escapeHtml(value) {
     })[character]);
 }
 
-/* =========================================
-   EFEITO MATRIX
-========================================= */
-
+/*EFEITO MATRIX*/
 document.addEventListener("DOMContentLoaded", () => {
     const canvas = document.getElementById("matrix-canvas");
 
@@ -1196,11 +1133,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setInterval(drawMatrix, 90);
 });
 
-
-/* =========================================
-   SOM DE CLIQUE GLOBAL
-========================================= */
-
+/* SOM DE CLIQUE GLOBAL*/
 document.addEventListener("click", event => {
     if (event.target.closest("button")) {
         tocarClique();
