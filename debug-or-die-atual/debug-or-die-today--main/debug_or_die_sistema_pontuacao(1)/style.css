@@ -68,7 +68,6 @@ body {
 }
 
 /* TÍTULOS */
-
 .title-cyan,
 .title-cyan-gigante {
     color: #00ff88;
@@ -113,7 +112,6 @@ body {
 }
 
 /* CAMPOS */
-
 input,
 select {
     width: 100%;
@@ -139,7 +137,6 @@ input::placeholder {
 }
 
 /* BOTÕES ADAPTÁVEIS */
-
 .pixel-btn,
 .fifa-arrow {
     background: #130b26;
@@ -192,7 +189,6 @@ input::placeholder {
 }
 
 /* MENU */
-
 .config-box {
     width: 100%;
     max-width: min(380px, 92vw);
@@ -218,7 +214,6 @@ input::placeholder {
 }
 
 /* TUTORIAL E CAIXAS */
-
 .terminal-box {
     width: 100%;
     max-width: min(680px, 94vw);
@@ -241,7 +236,6 @@ input::placeholder {
 }
 
 /* SELEÇÃO DE PERSONAGEM */
-
 .custom-name-box {
     width: 100%;
     max-width: min(380px, 92vw);
@@ -314,7 +308,6 @@ input::placeholder {
 }
 
 /* REVELAÇÃO */
-
 .reveal-box {
     padding: clamp(18px, 3vh, 30px) 15px;
 }
@@ -334,7 +327,6 @@ input::placeholder {
 }
 
 /* VOTAÇÃO COM FOTOS (AUTO-ADAPTÁVEL PARA QUALQUER QUANTIDADE DE JOGADORES) */
-
 .voting-container {
     width: 100%;
     max-width: min(1140px, 96vw);
@@ -470,7 +462,6 @@ input::placeholder {
 }
 
 /* RESULTADO */
-
 .result-box {
     line-height: 1.8;
 }
@@ -528,7 +519,6 @@ input::placeholder {
 }
 
 /* PLACAR */
-
 .scoreboard-container {
     width: 100%;
     max-width: min(600px, 92vw);
@@ -575,7 +565,6 @@ input::placeholder {
 }
 
 /* CONTAGEM REGRESSIVA */
-
 .overlay {
     position: fixed;
     inset: 0;
@@ -622,7 +611,6 @@ input::placeholder {
 }
 
 /* VERSÃO */
-
 .version-tag {
     position: fixed;
     bottom: 8px;
@@ -643,7 +631,6 @@ input::placeholder {
 }
 
 /* AJUSTES PARA TELAS PEQUENAS / BAIXAS (INCLUINDO 7–10 JOGADORES) */
-
 @media (max-width: 600px) {
     .app-container {
         padding: 54px 10px 24px;
@@ -671,7 +658,6 @@ input::placeholder {
 }
 
 /* ESTILOS PARA O BOTÃO E MODAL DE CONFIGURAÇÕES */
-
 .settings-trigger-btn {
     position: fixed;
     top: 12px;
